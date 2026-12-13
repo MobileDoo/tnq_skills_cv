@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="resume_type_project" model="hr.resume.line.type">
+        <field name="name">Projects</field>
+        <field name="sequence">0</field>
+    </record>
+</odoo>

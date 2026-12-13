@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Internal CV (hr_skills): add role, period hours and tech stack to project lines,
+         and the computed project experience next to each skill. -->
+    <template id="report_employee_cv_main_panel_opt" inherit_id="hr_skills.report_employee_cv_main_panel">
+        <xpath expr="//div[hasclass('o_main_panel_resume_description')]" position="before">
+            <div class="ps-5 text-muted small" t-if="resume_line.tnq_project_id or resume_line.tnq_role_name">
+                <span t-if="resume_line.tnq_role_id or resume_line.tnq_role_name"
+                      t-out="resume_line.tnq_role_id.name or resume_line.tnq_role_name">Developer</span>
+                <t t-if="resume_line.tnq_project_id.tnq_skill_ids">
+                    · <span t-out="', '.join(resume_line.tnq_project_id.tnq_skill_ids.mapped('name'))">Python, PostgreSQL</span>
+                </t>
+            </div>
+        </xpath>
+        <xpath expr="//h3[@t-field='skill_line.skill_id']" position="after">
+            <small class="text-muted" t-if="skill_line.tnq_experience_years">
+                <t t-out="skill_line.tnq_experience_years" t-options="{'widget': 'float', 'precision': 1}">2.5</t> yrs on projects
+            </small>
+        </xpath>
+    </template>
+</odoo>

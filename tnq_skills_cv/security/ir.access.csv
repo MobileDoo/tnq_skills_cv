@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+access_tnq_skill_experience_own,Skill experience: own,tnq.skill.experience,base.group_user,r,"[('employee_id.user_id', '=', user.id)]"
+access_tnq_skill_experience_scope,Skill experience: leaders+ within scope,tnq.skill.experience,tnq_base.group_leader,r,"[('employee_id', 'in', user.tnq_scope_employee_ids.ids)]"
+access_tnq_skill_experience_hr,Skill experience: HR officer,tnq.skill.experience,hr.group_hr_user,r,
+access_tnq_skill_experience_hr_manager,Skill experience: HR manager,tnq.skill.experience,hr.group_hr_manager,crud,
+access_tnq_skill_experience_company,Skill experience: multi-company,tnq.skill.experience,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_tnq_cv_share_employee,CV share: the employee of the CV,tnq.cv.share,base.group_user,ru,"[('employee_id.user_id', '=', user.id)]"
+access_tnq_cv_share_leader,CV share: leaders manage the links they created,tnq.cv.share,tnq_base.group_leader,crud,"[('create_uid', '=', user.id)]"
+access_tnq_cv_share_hr,CV share: HR officers manage the links they created,tnq.cv.share,hr.group_hr_user,crud,"[('create_uid', '=', user.id)]"
+access_tnq_cv_share_manager,CV share: managers within scope,tnq.cv.share,tnq_base.group_manager,ru,"[('employee_id', 'in', user.tnq_scope_employee_ids.ids)]"
+access_tnq_cv_share_executive,CV share: executive,tnq.cv.share,tnq_base.group_executive,crud,
+access_tnq_cv_share_hr_manager,CV share: HR manager,tnq.cv.share,hr.group_hr_manager,crud,
+access_tnq_cv_share_company,CV share: multi-company,tnq.cv.share,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_tnq_cv_share_view_employee,CV share view: the employee of the CV,tnq.cv.share.view,base.group_user,r,"[('share_id.employee_id.user_id', '=', user.id)]"
+access_tnq_cv_share_view_creator,CV share view: link creator,tnq.cv.share.view,base.group_user,r,"[('share_id.create_uid', '=', user.id)]"
+access_tnq_cv_share_view_manager,CV share view: managers within scope,tnq.cv.share.view,tnq_base.group_manager,r,"[('share_id.employee_id', 'in', user.tnq_scope_employee_ids.ids)]"
+access_tnq_cv_share_view_executive,CV share view: executive,tnq.cv.share.view,tnq_base.group_executive,rd,
+access_tnq_cv_share_view_hr_manager,CV share view: HR manager,tnq.cv.share.view,hr.group_hr_manager,rd,

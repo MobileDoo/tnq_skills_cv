@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form_tnq_skills_cv" model="ir.ui.view">
+        <field name="name">hr.employee.form.tnq.skills.cv</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_tnq_sync_projects" type="object" string="Sync projects" invisible="not id"
+                        help="Rebuild the automatic project lines of the resume from timesheets / assignments"/>
+                <button name="action_tnq_share_cv" type="object" string="Share CV" invisible="not id"
+                        groups="tnq_base.group_leader,hr.group_hr_user"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" name="action_tnq_open_skill_experience" icon="fa-lightbulb-o"
+                        invisible="not id">
+                    <field name="tnq_skill_suggestion_count" widget="statinfo" string="Skill suggestions"/>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_tnq_open_cv_shares" icon="fa-share-alt"
+                        invisible="not id or not tnq_cv_share_count">
+                    <field name="tnq_cv_share_count" widget="statinfo" string="CV links"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='resume']" position="after">
+                <page name="tnq_project_experience" string="Project experience">
+                    <group>
+                        <field name="tnq_cv_summary" placeholder="Short professional summary used by default on shared CVs"/>
+                    </group>
+                    <div class="text-muted small mb-2">
+                        Experience is computed from the project lines of the resume and the tech stack of each project
+                        (overlapping periods are counted once). Suggestions are never added automatically.
+                    </div>
+                    <field name="tnq_skill_experience_ids" readonly="1" nolabel="1">
+                        <list decoration-muted="suggestion_state == 'dismissed'" decoration-info="suggestion_state == 'suggested'">
+                            <field name="skill_id"/>
+                            <field name="skill_type_id"/>
+                            <field name="years"/>
+                            <field name="project_ids" widget="many2many_tags"/>
+                            <field name="date_last"/>
+                            <field name="suggestion_state" widget="badge" decoration-info="suggestion_state == 'suggested'"
+                                   decoration-success="suggestion_state == 'owned'"/>
+                            <button name="action_accept" type="object" string="Add to profile" icon="fa-check"
+                                    invisible="suggestion_state != 'suggested'"/>
+                            <button name="action_dismiss" type="object" string="Dismiss" icon="fa-times"
+                                    invisible="suggestion_state != 'suggested'"/>
+                            <button name="action_restore" type="object" string="Restore" icon="fa-undo"
+                                    invisible="suggestion_state != 'dismissed'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_public_view_form_tnq_skills_cv" model="ir.ui.view">
+        <field name="name">hr.employee.public.form.tnq.skills.cv</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="tnq_cv_can_manage" invisible="1"/>
+                <button name="action_tnq_sync_projects" type="object" string="Sync projects"
+                        invisible="not id or not tnq_cv_can_manage"/>
+                <button name="action_tnq_share_cv" type="object" string="Share CV"
+                        invisible="not id or not tnq_cv_can_manage" groups="tnq_base.group_leader,hr.group_hr_user"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" name="action_tnq_open_skill_experience" icon="fa-lightbulb-o"
+                        invisible="not id or not tnq_cv_can_manage">
+                    <field name="tnq_skill_suggestion_count" widget="statinfo" string="Skill suggestions"/>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_tnq_open_cv_shares" icon="fa-share-alt"
+                        invisible="not id or not tnq_cv_share_count">
+                    <field name="tnq_cv_share_count" widget="statinfo" string="CV links"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

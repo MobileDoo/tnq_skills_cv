@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_server_tnq_sync_project_history" model="ir.actions.server">
+        <field name="name">Sync project history</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('hr.group_hr_user')), (4, ref('tnq_base.group_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_tnq_sync_selected_or_all()</field>
+    </record>
+
+    <record id="action_server_tnq_sync_all" model="ir.actions.server">
+        <field name="name">Sync project history of all employees</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="group_ids" eval="[(4, ref('hr.group_hr_user')), (4, ref('tnq_base.group_executive'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = model.browse().action_tnq_sync_selected_or_all()</field>
+    </record>
+</odoo>

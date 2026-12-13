@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_project_view_form_tnq_skills" model="ir.ui.view">
+        <field name="name">project.project.form.tnq.skills</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="tnq_project_base.project_project_view_form_opt"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='tnq_public_profile']//field[@name='public_name']" position="after">
+                <field name="tnq_skill_ids" widget="many2many_tags" options="{'color_field': 'color'}"
+                       context="{'from_skill_dropdown': True}" placeholder="e.g. Python, React, PostgreSQL"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_project_view_search_tnq_skills" model="ir.ui.view">
+        <field name="name">project.project.search.tnq.skills</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_project_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="tnq_skill_ids" string="Tech stack"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

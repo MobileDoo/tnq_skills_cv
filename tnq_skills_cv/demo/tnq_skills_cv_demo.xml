@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tech stack skill type -->
+    <record id="demo_skill_type_tech" model="hr.skill.type">
+        <field name="name">Tech stack</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="demo_level_beginner" model="hr.skill.level">
+        <field name="name">Beginner</field><field name="level_progress">25</field>
+        <field name="skill_type_id" ref="demo_skill_type_tech"/>
+    </record>
+    <record id="demo_level_intermediate" model="hr.skill.level">
+        <field name="name">Intermediate</field><field name="level_progress">50</field><field name="default_level" eval="True"/>
+        <field name="skill_type_id" ref="demo_skill_type_tech"/>
+    </record>
+    <record id="demo_level_advanced" model="hr.skill.level">
+        <field name="name">Advanced</field><field name="level_progress">75</field>
+        <field name="skill_type_id" ref="demo_skill_type_tech"/>
+    </record>
+    <record id="demo_level_expert" model="hr.skill.level">
+        <field name="name">Expert</field><field name="level_progress">100</field>
+        <field name="skill_type_id" ref="demo_skill_type_tech"/>
+    </record>
+    <record id="demo_skill_python" model="hr.skill"><field name="name">Python</field><field name="skill_type_id" ref="demo_skill_type_tech"/></record>
+    <record id="demo_skill_odoo" model="hr.skill"><field name="name">Odoo</field><field name="skill_type_id" ref="demo_skill_type_tech"/></record>
+    <record id="demo_skill_postgresql" model="hr.skill"><field name="name">PostgreSQL</field><field name="skill_type_id" ref="demo_skill_type_tech"/></record>
+    <record id="demo_skill_react" model="hr.skill"><field name="name">React</field><field name="skill_type_id" ref="demo_skill_type_tech"/></record>
+    <record id="demo_skill_docker" model="hr.skill"><field name="name">Docker</field><field name="skill_type_id" ref="demo_skill_type_tech"/></record>
+    <record id="demo_skill_aws" model="hr.skill"><field name="name">AWS</field><field name="skill_type_id" ref="demo_skill_type_tech"/></record>
+
+    <!-- Customers (must NEVER appear on shared CVs) -->
+    <record id="demo_partner_acme" model="res.partner"><field name="name">Acme Retail Corp</field></record>
+    <record id="demo_partner_globex" model="res.partner"><field name="name">Globex Bank</field></record>
+
+    <record id="demo_dept_delivery" model="hr.department"><field name="name">Delivery Unit 1</field></record>
+
+    <!-- Projects -->
+    <record id="demo_project_erp" model="project.project">
+        <field name="name">ACME - Odoo migration</field>
+        <field name="partner_id" ref="demo_partner_acme"/>
+        <field name="department_id" ref="demo_dept_delivery"/>
+        <field name="public_name">ERP modernisation for a European retailer</field>
+        <field name="public_description"><![CDATA[<p>Migration of a multi-country retail ERP (sales, stock, accounting) to a modern open-source platform, with data migration and custom integrations.</p>]]></field>
+        <field name="tnq_skill_ids" eval="[(6, 0, [ref('demo_skill_python'), ref('demo_skill_odoo'), ref('demo_skill_postgresql')])]"/>
+    </record>
+    <record id="demo_project_mobile" model="project.project">
+        <field name="name">Globex - Mobile banking</field>
+        <field name="partner_id" ref="demo_partner_globex"/>
+        <field name="department_id" ref="demo_dept_delivery"/>
+        <field name="public_name">Mobile banking application</field>
+        <field name="public_description"><![CDATA[<p>Customer-facing mobile banking app for a regional bank: onboarding, payments and cards, deployed on a cloud platform.</p>]]></field>
+        <field name="tnq_skill_ids" eval="[(6, 0, [ref('demo_skill_react'), ref('demo_skill_aws')])]"/>
+    </record>
+    <record id="demo_project_devops" model="project.project">
+        <field name="name">Internal DevOps platform</field>
+        <field name="department_id" ref="demo_dept_delivery"/>
+        <field name="engagement_type">internal</field>
+        <field name="tnq_skill_ids" eval="[(6, 0, [ref('demo_skill_docker'), ref('demo_skill_aws'), ref('demo_skill_python')])]"/>
+    </record>
+
+    <!-- Employees -->
+    <record id="demo_employee_linh" model="hr.employee">
+        <field name="name">Linh Tran</field>
+        <field name="job_title">Senior Developer</field>
+        <field name="department_id" ref="demo_dept_delivery"/>
+        <field name="work_email">linh.tran@example.com</field>
+        <field name="tnq_cv_summary">Senior full-stack developer with 8 years of experience in ERP and fintech projects. Leads small teams, cares about clean architecture and automated testing.</field>
+    </record>
+    <record id="demo_employee_minh" model="hr.employee">
+        <field name="name">Minh Pham</field>
+        <field name="job_title">Developer</field>
+        <field name="department_id" ref="demo_dept_delivery"/>
+        <field name="parent_id" ref="demo_employee_linh"/>
+    </record>
+
+    <record id="demo_emp_skill_linh_python" model="hr.employee.skill">
+        <field name="employee_id" ref="demo_employee_linh"/>
+        <field name="skill_type_id" ref="demo_skill_type_tech"/>
+        <field name="skill_id" ref="demo_skill_python"/>
+        <field name="skill_level_id" ref="demo_level_expert"/>
+    </record>
+    <record id="demo_emp_skill_linh_english" model="hr.employee.skill">
+        <field name="employee_id" ref="demo_employee_linh"/>
+        <field name="skill_type_id" ref="hr_skills.hr_skill_type_lang"/>
+        <field name="skill_id" ref="hr_skills.hr_skill_english"/>
+        <field name="skill_level_id" ref="hr_skills.hr_skill_level_c1"/>
+    </record>
+    <record id="demo_resume_linh_education" model="hr.resume.line">
+        <field name="employee_id" ref="demo_employee_linh"/>
+        <field name="name">MSc Computer Science - Hanoi University of Science and Technology</field>
+        <field name="line_type_id" ref="hr_skills.resume_type_education"/>
+        <field name="date_start" eval="(DateTime.today() - relativedelta(years=12)).strftime('%Y-09-01')"/>
+        <field name="date_end" eval="(DateTime.today() - relativedelta(years=10)).strftime('%Y-06-30')"/>
+    </record>
+
+    <!-- Assignments -->
+    <record id="demo_assign_linh_erp" model="tnq.project.assignment">
+        <field name="project_id" ref="demo_project_erp"/>
+        <field name="employee_id" ref="demo_employee_linh"/>
+        <field name="role_id" ref="tnq_project_base.role_tech_lead"/>
+        <field name="date_start" eval="(DateTime.today() - relativedelta(months=20)).strftime('%Y-%m-01')"/>
+        <field name="date_end" eval="(DateTime.today() - relativedelta(months=7)).strftime('%Y-%m-28')"/>
+    </record>
+    <record id="demo_assign_linh_mobile" model="tnq.project.assignment">
+        <field name="project_id" ref="demo_project_mobile"/>
+        <field name="employee_id" ref="demo_employee_linh"/>
+        <field name="role_id" ref="tnq_project_base.role_developer"/>
+        <field name="date_start" eval="(DateTime.today() - relativedelta(months=6)).strftime('%Y-%m-01')"/>
+    </record>
+    <record id="demo_assign_minh_erp" model="tnq.project.assignment">
+        <field name="project_id" ref="demo_project_erp"/>
+        <field name="employee_id" ref="demo_employee_minh"/>
+        <field name="role_id" ref="tnq_project_base.role_developer"/>
+        <field name="date_start" eval="(DateTime.today() - relativedelta(months=12)).strftime('%Y-%m-01')"/>
+    </record>
+
+    <!-- Timesheets (Minh also worked on the internal platform without assignment) -->
+    <record id="demo_ts_minh_devops_1" model="account.analytic.line">
+        <field name="name">CI pipelines</field>
+        <field name="project_id" ref="demo_project_devops"/>
+        <field name="employee_id" ref="demo_employee_minh"/>
+        <field name="unit_amount">6</field>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=3)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_ts_minh_devops_2" model="account.analytic.line">
+        <field name="name">Container images</field>
+        <field name="project_id" ref="demo_project_devops"/>
+        <field name="employee_id" ref="demo_employee_minh"/>
+        <field name="unit_amount">4</field>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_ts_linh_erp_1" model="account.analytic.line">
+        <field name="name">Architecture workshop</field>
+        <field name="project_id" ref="demo_project_erp"/>
+        <field name="employee_id" ref="demo_employee_linh"/>
+        <field name="unit_amount">8</field>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=19)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_ts_linh_erp_2" model="account.analytic.line">
+        <field name="name">Data migration</field>
+        <field name="project_id" ref="demo_project_erp"/>
+        <field name="employee_id" ref="demo_employee_linh"/>
+        <field name="unit_amount">7.5</field>
+        <field name="date" eval="(DateTime.today() - relativedelta(months=10)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <function model="hr.employee" name="_tnq_sync_project_history"
+              eval="[[ref('demo_employee_linh'), ref('demo_employee_minh')]]"/>
+
+    <record id="demo_share_linh" model="tnq.cv.share">
+        <field name="employee_id" ref="demo_employee_linh"/>
+        <field name="anonymize" eval="True"/>
+        <field name="alias">Senior Developer A</field>
+        <field name="note">Demo: sent to a prospect for an RFP</field>
+    </record>
+</odoo>

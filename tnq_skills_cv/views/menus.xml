@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_tnq_people" name="People" parent="tnq_base.menu_tnq_root" sequence="40"/>
+    <menuitem id="menu_tnq_cv_share" name="CV share links" parent="menu_tnq_people"
+              action="tnq_cv_share_action" sequence="10" groups="tnq_base.group_leader,hr.group_hr_user"/>
+    <menuitem id="menu_tnq_skill_experience" name="Skill experience" parent="menu_tnq_people"
+              action="tnq_skill_experience_action" sequence="20"/>
+    <menuitem id="menu_tnq_project_history" name="Project history" parent="menu_tnq_people"
+              action="hr_resume_line_project_action" sequence="30" groups="tnq_base.group_leader,hr.group_hr_user"/>
+    <menuitem id="menu_tnq_cv_share_views" name="CV link views" parent="menu_tnq_people"
+              action="tnq_cv_share_view_action" sequence="40" groups="tnq_base.group_manager,hr.group_hr_manager"/>
+    <menuitem id="menu_tnq_sync_all" name="Sync all project histories" parent="menu_tnq_people"
+              action="action_server_tnq_sync_all" sequence="90" groups="tnq_base.group_executive,hr.group_hr_user"/>
+    <menuitem id="menu_tnq_skills_cv_settings" name="Skills &amp; CV settings" parent="tnq_base.menu_tnq_config"
+              action="action_tnq_skills_cv_settings" sequence="40" groups="base.group_system"/>
+</odoo>

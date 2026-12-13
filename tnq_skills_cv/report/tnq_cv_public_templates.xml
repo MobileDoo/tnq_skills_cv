@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================================================================
+         External CV. Templates only receive the plain dict `cv` built by
+         tnq.cv.share._tnq_public_cv_data() (no records): nothing else can leak.
+         ================================================================ -->
+    <template id="cv_public_style">
+        <style>
+            .o_tnq_cv { font-family: "Helvetica Neue", Arial, sans-serif; color: #222; max-width: 900px; margin: 0 auto; padding: 32px 24px; line-height: 1.45; }
+            .o_tnq_cv header { display: flex; align-items: center; gap: 20px; border-bottom: 3px solid #3c4f76; padding-bottom: 16px; margin-bottom: 24px; }
+            .o_tnq_cv header img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+            .o_tnq_cv h1 { margin: 0; font-size: 28px; color: #3c4f76; }
+            .o_tnq_cv .o_headline { font-size: 17px; color: #555; margin-top: 4px; }
+            .o_tnq_cv .o_contact { font-size: 13px; color: #666; margin-top: 6px; }
+            .o_tnq_cv .o_contact span + span::before { content: " · "; }
+            .o_tnq_cv section { margin-bottom: 24px; page-break-inside: auto; }
+            .o_tnq_cv h2 { font-size: 18px; color: #3c4f76; border-bottom: 1px solid #d5dbe6; padding-bottom: 4px; margin: 0 0 12px; text-transform: uppercase; letter-spacing: .04em; }
+            .o_tnq_cv .o_item { margin-bottom: 14px; page-break-inside: avoid; }
+            .o_tnq_cv .o_item_head { display: flex; justify-content: space-between; gap: 12px; }
+            .o_tnq_cv .o_item_title { font-weight: bold; font-size: 15px; }
+            .o_tnq_cv .o_item_period { color: #777; font-size: 13px; white-space: nowrap; }
+            .o_tnq_cv .o_item_role { color: #555; font-style: italic; font-size: 14px; }
+            .o_tnq_cv .o_item_desc { font-size: 14px; margin-top: 4px; }
+            .o_tnq_cv .o_tags span { display: inline-block; background: #eef1f7; color: #3c4f76; border-radius: 10px; padding: 1px 9px; margin: 3px 4px 0 0; font-size: 12px; }
+            .o_tnq_cv table.o_skills { width: 100%; border-collapse: collapse; font-size: 14px; }
+            .o_tnq_cv table.o_skills td { padding: 4px 6px; border-bottom: 1px solid #eef1f7; }
+            .o_tnq_cv table.o_skills td.o_num { text-align: right; color: #666; white-space: nowrap; }
+            .o_tnq_cv .o_bar { background: #eef1f7; height: 6px; border-radius: 3px; width: 120px; display: inline-block; vertical-align: middle; }
+            .o_tnq_cv .o_bar div { background: #3c4f76; height: 6px; border-radius: 3px; }
+            .o_tnq_cv .o_actions { text-align: right; margin-bottom: 8px; font-size: 13px; }
+            .o_tnq_cv .o_actions a { color: #3c4f76; }
+            .o_tnq_cv footer { color: #999; font-size: 12px; text-align: center; margin-top: 32px; }
+        </style>
+    </template>
+
+    <template id="cv_public_body">
+        <div class="o_tnq_cv">
+            <div class="o_actions" t-if="pdf_url"><a t-att-href="pdf_url" rel="nofollow">Download PDF</a></div>
+            <header>
+                <img t-if="cv['photo']" t-att-src="cv['photo']" alt="Photo"/>
+                <div>
+                    <h1 t-out="cv['name']"/>
+                    <div class="o_headline" t-if="cv['headline']" t-out="cv['headline']"/>
+                    <div class="o_contact" t-if="cv['contact']">
+                        <t t-foreach="cv['contact']" t-as="contact"><span t-out="contact"/></t>
+                    </div>
+                </div>
+            </header>
+            <section t-if="cv['summary']">
+                <h2>Summary</h2>
+                <div class="o_item_desc" style="white-space: pre-line;" t-out="cv['summary']"/>
+            </section>
+            <section t-if="cv['skills']">
+                <h2>Skills</h2>
+                <table class="o_skills">
+                    <tr t-foreach="cv['skills']" t-as="skill">
+                        <td><strong t-out="skill['name']"/> <span class="text-muted" style="color:#888;">(<t t-out="skill['type']"/>)</span></td>
+                        <td><span class="o_bar"><div t-attf-style="width: #{skill['progress']}%;"/></span> <t t-out="skill['level']"/></td>
+                        <td class="o_num"><t t-if="skill['years']"><t t-out="skill['years']" t-options="{'widget': 'float', 'precision': 1}"/> yrs</t></td>
+                    </tr>
+                </table>
+            </section>
+            <section t-if="cv['projects']">
+                <h2>Projects</h2>
+                <div class="o_item" t-foreach="cv['projects']" t-as="project">
+                    <div class="o_item_head">
+                        <span class="o_item_title" t-out="project['name']"/>
+                        <span class="o_item_period" t-out="project['period']"/>
+                    </div>
+                    <div class="o_item_role" t-if="project['role']" t-out="project['role']"/>
+                    <div class="o_item_desc" t-if="project['description']" t-out="project['description']"/>
+                    <div class="o_tags" t-if="project['skills']">
+                        <t t-foreach="project['skills']" t-as="tag"><span t-out="tag"/></t>
+                    </div>
+                </div>
+            </section>
+            <section t-if="cv['education']">
+                <h2>Education</h2>
+                <div class="o_item" t-foreach="cv['education']" t-as="edu">
+                    <div class="o_item_head">
+                        <span class="o_item_title" t-out="edu['name']"/>
+                        <span class="o_item_period" t-out="edu['period']"/>
+                    </div>
+                    <div class="o_item_desc" style="white-space: pre-line;" t-if="edu['description']" t-out="edu['description']"/>
+                </div>
+            </section>
+            <section t-if="cv['certifications']">
+                <h2>Certifications</h2>
+                <div class="o_item" t-foreach="cv['certifications']" t-as="cert">
+                    <div class="o_item_head">
+                        <span class="o_item_title"><t t-out="cert['name']"/><t t-if="cert['level']"> – <t t-out="cert['level']"/></t></span>
+                        <span class="o_item_period" t-out="cert['period']"/>
+                    </div>
+                </div>
+            </section>
+            <section t-if="cv['languages']">
+                <h2>Languages</h2>
+                <div class="o_tags">
+                    <t t-foreach="cv['languages']" t-as="language"><span><t t-out="language['name']"/> – <t t-out="language['level']"/></span></t>
+                </div>
+            </section>
+            <footer t-if="cv['company']">Curriculum vitae presented by <t t-out="cv['company']"/></footer>
+        </div>
+    </template>
+
+    <template id="cv_public_page">&lt;!DOCTYPE html&gt;
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="robots" content="noindex, nofollow"/>
+                <meta name="referrer" content="no-referrer"/>
+                <title t-out="cv['title']"/>
+                <t t-call="tnq_skills_cv.cv_public_style"/>
+            </head>
+            <body style="margin: 0; background: #f6f7fa;">
+                <div style="background: #fff; max-width: 960px; margin: 24px auto; box-shadow: 0 1px 4px rgba(0,0,0,.08);">
+                    <t t-call="tnq_skills_cv.cv_public_body"/>
+                </div>
+            </body>
+        </html>
+    </template>
+
+    <template id="cv_public_unavailable_body">
+        <div style="max-width: 520px; margin: 15vh auto; background: #fff; padding: 40px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.08);">
+            <h1 style="font-size: 22px; color: #3c4f76;">This link is not available</h1>
+            <p>The page you are looking for does not exist, has expired or has been withdrawn.</p>
+            <p>Please contact the person who sent you this link.</p>
+        </div>
+    </template>
+
+    <template id="cv_public_unavailable_title"><span>Link not available</span></template>
+
+    <template id="cv_public_unavailable">&lt;!DOCTYPE html&gt;
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="robots" content="noindex, nofollow"/>
+                <meta name="referrer" content="no-referrer"/>
+                <title><t t-call="tnq_skills_cv.cv_public_unavailable_title"/></title>
+            </head>
+            <body style="margin: 0; background: #f6f7fa; font-family: 'Helvetica Neue', Arial, sans-serif; color: #333;">
+                <t t-call="tnq_skills_cv.cv_public_unavailable_body"/>
+            </body>
+        </html>
+    </template>
+
+    <!-- PDF -->
+    <record id="action_report_cv_public" model="ir.actions.report">
+        <field name="name">Shared CV</field>
+        <field name="model">tnq.cv.share</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tnq_skills_cv.report_cv_public</field>
+        <field name="print_report_name">'CV - %s' % (object.alias if object.anonymize and object.alias else object.employee_id.name)</field>
+        <field name="binding_model_id" ref="model_tnq_cv_share"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_cv_public">
+        <t t-call="web.html_container">
+            <t t-foreach="cvs" t-as="share_cv">
+                <t t-set="cv" t-value="share_cv[1]"/>
+                <div class="article" data-oe-model="tnq.cv.share" t-att-data-oe-id="share_cv[0]">
+                    <t t-call="tnq_skills_cv.cv_public_style"/>
+                    <t t-call="tnq_skills_cv.cv_public_body"/>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

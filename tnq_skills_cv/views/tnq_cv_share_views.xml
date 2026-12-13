@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tnq_cv_share_view_list" model="ir.ui.view">
+        <field name="name">tnq.cv.share.list</field>
+        <field name="model">tnq.cv.share</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state != 'active'">
+                <field name="name"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="anonymize"/>
+                <field name="note" optional="show"/>
+                <field name="date_expiry"/>
+                <field name="view_count" string="Views"/>
+                <field name="last_view_date" optional="show"/>
+                <field name="create_uid" string="Created by" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'"
+                       decoration-warning="state == 'expired'" decoration-danger="state == 'revoked'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tnq_cv_share_view_form" model="ir.ui.view">
+        <field name="name">tnq.cv.share.form</field>
+        <field name="model">tnq.cv.share</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_public" type="object" string="Preview" class="btn-primary"
+                            invisible="not id or state != 'active'"/>
+                    <button name="action_revoke" type="object" string="Revoke"
+                            invisible="not id or state == 'revoked'"
+                            confirm="The link will stop working immediately. Continue?"/>
+                    <button name="action_regenerate_token" type="object" string="New link"
+                            invisible="not id or state == 'revoked'"
+                            confirm="The current link will stop working and a new one will be generated. Continue?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-eye" type="object" name="action_open_public"
+                                invisible="not id or state != 'active'">
+                            <field name="view_count" widget="statinfo" string="Views"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <div class="mb-3" invisible="not id">
+                        <label for="url" string="Link to send" class="me-2"/>
+                        <field name="url" widget="CopyClipboardChar" readonly="1"/>
+                    </div>
+                    <group>
+                        <group string="Link">
+                            <field name="employee_id" readonly="id"/>
+                            <field name="date_expiry"/>
+                            <field name="note" placeholder="e.g. Sent to the hiring manager of the RFP"/>
+                            <field name="create_uid" string="Created by" readonly="1" invisible="not id"/>
+                            <field name="revoked_date" invisible="not revoked"/>
+                            <field name="revoked" invisible="1"/>
+                        </group>
+                        <group string="Privacy">
+                            <field name="anonymize"/>
+                            <field name="alias" invisible="not anonymize" required="anonymize"/>
+                            <field name="headline"/>
+                            <field name="lang"/>
+                            <field name="hide_contact" invisible="anonymize"/>
+                            <field name="hide_photo" invisible="anonymize"/>
+                        </group>
+                    </group>
+                    <group string="Sections shown">
+                        <group>
+                            <field name="show_summary"/>
+                            <field name="show_skills"/>
+                            <field name="show_projects"/>
+                        </group>
+                        <group>
+                            <field name="show_education"/>
+                            <field name="show_certifications"/>
+                            <field name="show_languages"/>
+                        </group>
+                    </group>
+                    <div class="text-muted small mb-2" invisible="not show_projects">
+                        Only projects with a public name are shown, with their public name, public description and the public role label.
+                        Customer and internal project names are never displayed.
+                    </div>
+                    <notebook>
+                        <page name="summary" string="Summary" invisible="not show_summary">
+                            <field name="summary" placeholder="Short professional summary shown at the top of the CV"/>
+                        </page>
+                        <page name="views" string="View log">
+                            <field name="view_ids">
+                                <list>
+                                    <field name="create_date" string="Date"/>
+                                    <field name="kind"/>
+                                    <field name="ip_address"/>
+                                    <field name="user_agent"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="tnq_cv_share_view_search" model="ir.ui.view">
+        <field name="name">tnq.cv.share.search</field>
+        <field name="model">tnq.cv.share</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="note"/>
+                <field name="alias"/>
+                <filter name="active_links" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="expired" string="Expired" domain="[('state', '=', 'expired')]"/>
+                <filter name="revoked" string="Revoked" domain="[('state', '=', 'revoked')]"/>
+                <separator/>
+                <filter name="mine" string="Created by me" domain="[('create_uid', '=', uid)]"/>
+                <filter name="anonymized" string="Anonymized" domain="[('anonymize', '=', True)]"/>
+                <group>
+                    <filter name="g_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tnq_cv_share_action" model="ir.actions.act_window">
+        <field name="name">CV share links</field>
+        <field name="res_model">tnq.cv.share</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active_links': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Share a CV with a customer</p>
+            <p>Create an expiring, revocable link to a CV. It can be anonymized and only shows public project names.</p>
+        </field>
+    </record>
+
+    <record id="tnq_cv_share_view_action" model="ir.actions.act_window">
+        <field name="name">CV link views</field>
+        <field name="res_model">tnq.cv.share.view</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="tnq_cv_share_view_view_list" model="ir.ui.view">
+        <field name="name">tnq.cv.share.view.list</field>
+        <field name="model">tnq.cv.share.view</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="create_date" string="Date"/>
+                <field name="share_id"/>
+                <field name="employee_id"/>
+                <field name="kind"/>
+                <field name="ip_address"/>
+                <field name="user_agent" optional="hide"/>
+            </list>
+        </field>
+    </record>
+</odoo>

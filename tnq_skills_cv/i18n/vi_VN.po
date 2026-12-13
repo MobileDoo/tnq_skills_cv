@@ -1,0 +1,1330 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tnq_skills_cv
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 02:23+0000\n"
+"PO-Revision-Date: 2026-12-06 02:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: tnq_skills_cv
+#: model:ir.module.module,description:base.module_tnq_skills_cv
+msgid ""
+"\n"
+"Skills & CV for the Optimize suite\n"
+"==================================\n"
+"* Tech stack (skills) on projects.\n"
+"* Automatic \"Project\" resume lines built from timesheets and/or project assignments\n"
+"  (monthly cron, per-employee and global sync, user edits are never overwritten).\n"
+"* Skill suggestions and real experience years per skill from project periods.\n"
+"* Internal CV (extends the standard Skills CV report) and anonymisable external\n"
+"  share links (/cv/s/<token>) that only expose public project names.\n"
+"* Dashboard data sources (category People).\n"
+msgstr ""
+"\n"
+"Kỹ năng & CV cho bộ Optimize\n"
+"==================================\n"
+"* Công nghệ sử dụng (kỹ năng) trên dự án.\n"
+"* Tự động tạo dòng lý lịch \"Dự án\" từ Timesheet và/hoặc phân bổ nhân sự dự án\n"
+"  (cron hàng tháng, đồng bộ theo từng nhân viên và toàn bộ, không bao giờ ghi đè chỉnh sửa của người dùng).\n"
+"* Gợi ý kỹ năng và số năm kinh nghiệm thực tế theo từng kỹ năng, tính từ các giai đoạn dự án.\n"
+"* CV nội bộ (mở rộng báo cáo CV kỹ năng chuẩn) và liên kết chia sẻ ra bên ngoài có thể ẩn danh\n"
+"  (/cv/s/<token>), chỉ hiển thị tên công khai của dự án.\n"
+"* Nguồn dữ liệu dashboard (nhóm Nhân sự).\n"
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/hr_employee.py:0
+msgid "%(created)s line(s) created, %(updated)s updated, %(removed)s removed."
+msgstr "Đã tạo %(created)s dòng, cập nhật %(updated)s, xóa %(removed)s."
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/project_project.py:0
+msgid "%(missing)s of %(total)s active projects have no public name."
+msgstr ""
+"%(missing)s trên %(total)s dự án đang hoạt động chưa có tên công khai."
+
+#. module: tnq_skills_cv
+#: model:ir.actions.report,print_report_name:tnq_skills_cv.action_report_cv_public
+msgid ""
+"'CV - %s' % (object.alias if object.anonymize and object.alias else "
+"object.employee_id.name)"
+msgstr ""
+"'CV - %s' % (object.alias if object.anonymize and object.alias else "
+"object.employee_id.name)"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.resume_line_view_form_opt
+msgid ""
+"<span class=\"me-auto\">Edited by hand: the project history sync no longer "
+"updates this line.</span>"
+msgstr ""
+"<span class=\"me-auto\">Đã chỉnh sửa thủ công: đồng bộ lịch sử dự án sẽ "
+"không cập nhật dòng này nữa.</span>"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.res_config_settings_view_form_tnq_skills_cv
+msgid "<span class=\"ms-2\">days</span>"
+msgstr "<span class=\"ms-2\">ngày</span>"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_res_config_settings__tnq_cv_gap_days
+msgid ""
+"A new period starts on a project when there is no activity for more than "
+"this number of days."
+msgstr ""
+"Một giai đoạn mới trên dự án sẽ bắt đầu khi không có hoạt động trong khoảng "
+"thời gian dài hơn số ngày này."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__message_needaction
+msgid "Action Needed"
+msgstr "Cần xử lý"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__tnq_cv_share__state__active
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_search
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. module: tnq_skills_cv
+#: model:tnq.dashboard.source,name:tnq_skills_cv.src_people_missing_public_name
+msgid "Active projects missing a public name"
+msgstr "Dự án đang hoạt động chưa có tên công khai"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.actions.act_window,help:tnq_skills_cv.tnq_skill_experience_action
+msgid ""
+"Add a tech stack to projects and synchronize the project history of employees:\n"
+"               skills used on projects show up here with the real years of experience."
+msgstr ""
+"Thêm công nghệ sử dụng cho dự án và đồng bộ lịch sử dự án của nhân viên:\n"
+"               các kỹ năng dùng trong dự án sẽ hiển thị tại đây kèm số năm kinh nghiệm thực tế."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_form
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_list
+msgid "Add to profile"
+msgstr "Thêm vào hồ sơ"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__anonymize
+msgid "Anonymize"
+msgstr "Ẩn danh"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_search
+msgid "Anonymized"
+msgstr "Đã ẩn danh"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__message_attachment_count
+msgid "Attachment Count"
+msgstr "Số tệp đính kèm"
+
+#. module: tnq_skills_cv
+#: model:ir.actions.act_window,name:tnq_skills_cv.tnq_cv_share_view_action
+#: model:ir.ui.menu,name:tnq_skills_cv.menu_tnq_cv_share_views
+msgid "CV link views"
+msgstr "Lượt xem liên kết CV"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee__tnq_cv_share_count
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee_public__tnq_cv_share_count
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_public_view_form_tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+msgid "CV links"
+msgstr "Liên kết CV"
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/tnq_cv_share.py:0
+msgid "CV of %s"
+msgstr "CV của %s"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_tnq_cv_share
+msgid "CV share link"
+msgstr "Liên kết chia sẻ CV"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_tnq_cv_share_view
+msgid "CV share link view"
+msgstr "Lượt xem liên kết chia sẻ CV"
+
+#. module: tnq_skills_cv
+#: model:ir.actions.act_window,name:tnq_skills_cv.tnq_cv_share_action
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee__tnq_cv_share_ids
+#: model:ir.ui.menu,name:tnq_skills_cv.menu_tnq_cv_share
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.res_config_settings_view_form_tnq_skills_cv
+msgid "CV share links"
+msgstr "Liên kết chia sẻ CV"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee__tnq_cv_summary
+msgid "CV summary"
+msgstr "Tóm tắt CV"
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/tnq_cv_share.py:0
+msgid "Candidate"
+msgstr "Ứng viên"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__show_certifications
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_body
+msgid "Certifications"
+msgstr "Chứng chỉ"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__company_id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_res_config_settings
+msgid "Config Settings"
+msgstr "Thiết lập cấu hình"
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/tnq_cv_share.py:0
+msgid "Consultant"
+msgstr "Chuyên viên tư vấn"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.actions.act_window,help:tnq_skills_cv.tnq_cv_share_action
+msgid ""
+"Create an expiring, revocable link to a CV. It can be anonymized and only "
+"shows public project names."
+msgstr ""
+"Tạo liên kết đến CV có thời hạn và có thể thu hồi. Liên kết có thể được ẩn "
+"danh và chỉ hiển thị tên công khai của dự án."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__create_uid
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__create_uid
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__create_uid
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_list
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_search
+msgid "Created by me"
+msgstr "Do tôi tạo"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_hr_resume_line__tnq_auto
+msgid "Created by the project history sync (timesheets / assignments)."
+msgstr "Được tạo bởi đồng bộ lịch sử dự án (Timesheet / phân bổ nhân sự)."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__create_date
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__create_date
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/report/tnq_cv_public_report.py:0
+msgid "Curriculum vitae"
+msgstr "Hồ sơ năng lực"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_body
+msgid "Curriculum vitae presented by"
+msgstr "Hồ sơ năng lực được giới thiệu bởi"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_view_list
+msgid "Date"
+msgstr "Ngày"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__days
+msgid "Days"
+msgstr "Số ngày"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_res_config_settings__tnq_cv_share_validity_days
+msgid "Default share link validity (days)"
+msgstr "Thời hạn mặc định của liên kết chia sẻ (ngày)"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.res_config_settings_view_form_tnq_skills_cv
+msgid "Default validity of the external CV links."
+msgstr "Thời hạn mặc định của các liên kết CV chia sẻ ra bên ngoài."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__department_id
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.report_employee_cv_main_panel_opt
+msgid "Developer"
+msgstr "Lập trình viên"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_form
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_list
+msgid "Dismiss"
+msgstr "Bỏ qua"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__tnq_skill_experience__suggestion_state__dismissed
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_search
+msgid "Dismissed"
+msgstr "Đã bỏ qua"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee_skill__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_project_project__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_report_hr_skills_report_employee_cv__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_report_tnq_skills_cv_report_cv_public__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_res_users__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__alias
+msgid "Display name (alias)"
+msgstr "Tên hiển thị (bí danh)"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_skill_experience__days
+msgid "Distinct days covered by project periods using this skill."
+msgstr "Số ngày khác nhau thuộc các giai đoạn dự án có sử dụng kỹ năng này."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_body
+msgid "Download PDF"
+msgstr "Tải xuống PDF"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__show_education
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_body
+msgid "Education"
+msgstr "Học vấn"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_hr_employee
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__employee_id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__employee_id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__employee_id
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_search
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_search
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_report_hr_skills_report_employee_cv
+msgid "Employee Resume"
+msgstr "Lý lịch nhân viên"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__employee_user_id
+msgid "Employee user"
+msgstr "Người dùng của nhân viên"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_res_users__tnq_scope_employee_ids
+msgid "Employees in my Optimize scope"
+msgstr "Nhân viên trong phạm vi Optimize của tôi"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__years
+msgid "Experience (years)"
+msgstr "Kinh nghiệm (năm)"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+msgid ""
+"Experience is computed from the project lines of the resume and the tech stack of each project\n"
+"                        (overlapping periods are counted once). Suggestions are never added automatically."
+msgstr ""
+"Kinh nghiệm được tính từ các dòng dự án trong lý lịch và công nghệ sử dụng của từng dự án\n"
+"                        (các giai đoạn trùng nhau chỉ tính một lần). Gợi ý không bao giờ được thêm tự động."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__tnq_cv_share__state__expired
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_search
+msgid "Expired"
+msgstr "Đã hết hạn"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__date_expiry
+msgid "Expires on"
+msgstr "Hết hạn vào"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__date_first
+msgid "First used"
+msgstr "Sử dụng lần đầu"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__message_follower_ids
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (Đối tác)"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.resume_line_view_form_opt
+msgid "Give back to sync"
+msgstr "Giao lại cho đồng bộ tự động"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__has_message
+msgid "Has Message"
+msgstr "Có tin nhắn"
+
+#. module: tnq_skills_cv
+#: model:tnq.dashboard.source,name:tnq_skills_cv.src_people_headcount_by_level
+msgid "Headcount by skill level"
+msgstr "Số nhân sự theo cấp độ kỹ năng"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__headline
+msgid "Headline"
+msgstr "Chức danh hiển thị"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.view_resume_lines_filter_opt
+msgid "Hidden in CV"
+msgstr "Ẩn trong CV"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__hide_contact
+msgid "Hide contact details"
+msgstr "Ẩn thông tin liên hệ"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__tnq_hide_in_cv
+msgid "Hide in CV"
+msgstr "Ẩn trong CV"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__hide_photo
+msgid "Hide photo"
+msgstr "Ẩn ảnh"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__anonymize
+msgid ""
+"Hide the employee's name, contact details and photo; use the alias instead."
+msgstr ""
+"Ẩn tên, thông tin liên hệ và ảnh của nhân viên; thay bằng tên hiển thị."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_resume_line_list_view_opt
+msgid "Hours"
+msgstr "Số giờ"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__tnq_hours
+msgid "Hours logged"
+msgstr "Số giờ đã ghi nhận"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee_skill__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_project_project__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_report_hr_skills_report_employee_cv__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_report_tnq_skills_cv_report_cv_public__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_res_config_settings__id
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__ip_address
+msgid "IP address"
+msgstr "Địa chỉ IP"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Nếu được chọn, các tin nhắn mới cần bạn chú ý."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__message_has_error
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Nếu được chọn, một số tin nhắn bị lỗi gửi."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__note
+msgid "Internal note"
+msgstr "Ghi chú nội bộ"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__message_is_follower
+msgid "Is Follower"
+msgstr "Là người theo dõi"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_hr_resume_line__tnq_hide_in_cv
+msgid "Keep the line in the history but never print or share it."
+msgstr "Giữ dòng này trong lịch sử nhưng không bao giờ in hoặc chia sẻ."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__kind
+msgid "Kind"
+msgstr "Hình thức"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__show_languages
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_body
+msgid "Languages"
+msgstr "Ngoại ngữ"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__write_uid
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__write_uid
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__write_date
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__write_date
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__date_last
+msgid "Last used"
+msgstr "Sử dụng lần cuối"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__last_view_date
+msgid "Last viewed"
+msgstr "Xem lần cuối"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__url
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "Link"
+msgstr "Liên kết"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "Link to send"
+msgstr "Liên kết để gửi"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__tnq_locked
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.view_resume_lines_filter_opt
+msgid "Locked"
+msgstr "Đã khóa"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__message_has_error
+msgid "Message Delivery error"
+msgstr "Lỗi gửi tin nhắn"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__message_ids
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_hr_resume_line__tnq_public_name
+msgid ""
+"Name shown outside the company (shared CVs, case studies). Never the "
+"customer's name. Projects without a public name are never shown on "
+"externally shared documents."
+msgstr ""
+"Tên hiển thị ra bên ngoài công ty (CV được chia sẻ, case study). Không bao "
+"giờ dùng tên khách hàng. Dự án chưa có tên công khai sẽ không bao giờ xuất "
+"hiện trên tài liệu chia sẻ ra bên ngoài."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__alias
+msgid "Name shown when anonymized, e.g. \"Senior Developer A\"."
+msgstr "Tên hiển thị khi ẩn danh, VD: \"Senior Developer A\"."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "New link"
+msgstr "Liên kết mới"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.actions.act_window,help:tnq_skills_cv.tnq_skill_experience_action
+msgid "No project experience yet"
+msgstr "Chưa có kinh nghiệm dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Số lượng tác vụ"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__message_has_error_counter
+msgid "Number of errors"
+msgstr "Số lỗi"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Số tin nhắn cần xử lý"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Số tin nhắn bị lỗi gửi"
+
+#. module: tnq_skills_cv
+#: model:tnq.dashboard.source,description:tnq_skills_cv.src_people_skill_distribution
+msgid ""
+"Number of people in your scope having at least one current skill of each "
+"skill type."
+msgstr ""
+"Số người trong phạm vi của bạn có ít nhất một kỹ năng hiện tại thuộc mỗi "
+"nhóm kỹ năng."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__tnq_skill_experience__suggestion_state__owned
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_search
+msgid "On profile"
+msgstr "Đã có trong hồ sơ"
+
+#. module: tnq_skills_cv
+#: model:ir.model.constraint,message:tnq_skills_cv.constraint_tnq_skill_experience_employee_skill_uniq
+msgid "One experience line per employee and skill."
+msgstr "Mỗi nhân viên và kỹ năng chỉ có một dòng kinh nghiệm."
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/hr_employee.py:0
+msgid "Only HR officers and executives can synchronize all employees."
+msgstr ""
+"Chỉ cán bộ nhân sự và Ban điều hành mới có thể đồng bộ toàn bộ nhân viên."
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/hr_employee.py:0
+msgid ""
+"Only HR officers and managers can synchronize several employees at once."
+msgstr ""
+"Chỉ cán bộ nhân sự và Quản lý mới có thể đồng bộ nhiều nhân viên cùng lúc."
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/tnq_cv_share.py:0
+msgid "Only leaders and HR officers can create CV share links."
+msgstr "Chỉ Trưởng nhóm và cán bộ nhân sự mới có thể tạo liên kết chia sẻ CV."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid ""
+"Only projects with a public name are shown, with their public name, public description and the public role label.\n"
+"                        Customer and internal project names are never displayed."
+msgstr ""
+"Chỉ hiển thị các dự án có tên công khai, kèm tên công khai, mô tả công khai và nhãn vai trò công khai.\n"
+"                        Tên khách hàng và tên dự án nội bộ không bao giờ được hiển thị."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee_public__tnq_cv_can_manage
+msgid "Opt Cv Can Manage"
+msgstr "Có thể quản lý CV"
+
+#. module: tnq_skills_cv
+#: model:ir.module.module,shortdesc:base.module_tnq_skills_cv
+msgid "Optimize Suite - Skills & CV"
+msgstr "Optimize Suite - Kỹ năng & CV"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__tnq_cv_share_view__kind__pdf
+msgid "PDF download"
+msgstr "Tải xuống PDF"
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/hr_employee_skill.py:0
+#: model:ir.ui.menu,name:tnq_skills_cv.menu_tnq_people
+#: model:tnq.dashboard.source,category:tnq_skills_cv.src_people_headcount_by_level
+#: model:tnq.dashboard.source,category:tnq_skills_cv.src_people_missing_public_name
+#: model:tnq.dashboard.source,category:tnq_skills_cv.src_people_skill_distribution
+#: model:tnq.dashboard.source,category:tnq_skills_cv.src_people_top_skills
+msgid "People"
+msgstr "Nhân sự"
+
+#. module: tnq_skills_cv
+#: model:tnq.dashboard.source,description:tnq_skills_cv.src_people_headcount_by_level
+msgid "People per skill level (optional params: skill_type_id, skill_id)."
+msgstr ""
+"Số người theo cấp độ kỹ năng (tham số tùy chọn: skill_type_id, skill_id)."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_body
+msgid "Photo"
+msgstr "Ảnh"
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/tnq_cv_share.py:0
+msgid "Present"
+msgstr "Hiện tại"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "Preview"
+msgstr "Xem trước"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "Privacy"
+msgstr "Quyền riêng tư"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_project_project
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__tnq_project_id
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.resume_line_view_form_opt
+msgid "Project"
+msgstr "Dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__project_count
+msgid "Project Count"
+msgstr "Số dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__res_config_settings__tnq_cv_sync_source__assignment
+msgid "Project assignments"
+msgstr "Phân bổ nhân sự dự án"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+msgid "Project experience"
+msgstr "Kinh nghiệm dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee_skill__tnq_experience_years
+msgid "Project experience (years)"
+msgstr "Kinh nghiệm dự án (năm)"
+
+#. module: tnq_skills_cv
+#: model:ir.actions.act_window,name:tnq_skills_cv.hr_resume_line_project_action
+#: model:ir.ui.menu,name:tnq_skills_cv.menu_tnq_project_history
+msgid "Project history"
+msgstr "Lịch sử dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_res_config_settings__tnq_cv_sync_source
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.res_config_settings_view_form_tnq_skills_cv
+msgid "Project history source"
+msgstr "Nguồn lịch sử dự án"
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/hr_employee.py:0
+msgid "Project history synchronized"
+msgstr "Đã đồng bộ lịch sử dự án"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.view_resume_lines_filter_opt
+msgid "Project lines"
+msgstr "Dòng dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__tnq_role_id
+msgid "Project role"
+msgstr "Vai trò dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.module.module,summary:base.module_tnq_skills_cv
+msgid ""
+"Project tech stacks, automatic project history on resumes, skill experience "
+"and secure CV share links"
+msgstr ""
+"Công nghệ sử dụng trên dự án, lịch sử dự án tự động trong lý lịch, kinh "
+"nghiệm kỹ năng và liên kết chia sẻ CV bảo mật"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_hr_resume_line__tnq_project_id
+msgid ""
+"Project this line describes. Its public name/description is used on "
+"externally shared CVs."
+msgstr ""
+"Dự án mà dòng này mô tả. Tên/mô tả công khai của dự án được dùng trên các CV"
+" chia sẻ ra bên ngoài."
+
+#. module: tnq_skills_cv
+#: model:hr.resume.line.type,name:tnq_skills_cv.resume_type_project
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__show_projects
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__project_ids
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_body
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_list
+msgid "Projects"
+msgstr "Dự án"
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/project_project.py:0
+msgid "Projects without public name"
+msgstr "Dự án chưa có tên công khai"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Nhân viên (công khai)"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__tnq_public_name
+msgid "Public project name"
+msgstr "Tên công khai của dự án"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.report_employee_cv_main_panel_opt
+msgid "Python, PostgreSQL"
+msgstr "Python, PostgreSQL"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__rating_ids
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_hr_employee_skill__tnq_experience_years
+msgid "Real experience computed from the project periods using this skill."
+msgstr ""
+"Kinh nghiệm thực tế tính từ các giai đoạn dự án có sử dụng kỹ năng này."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+msgid ""
+"Rebuild the automatic project lines of the resume from timesheets / "
+"assignments"
+msgstr ""
+"Tạo lại các dòng dự án tự động của lý lịch từ Timesheet / phân bổ nhân sự"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__employee_user_id
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_skill_experience__user_id
+msgid "Related user name for the resource to manage its access."
+msgstr "Tên người dùng liên quan của nguồn lực để quản lý quyền truy cập."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_form
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_list
+msgid "Restore"
+msgstr "Khôi phục"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_hr_resume_line
+msgid "Resume line of an employee"
+msgstr "Dòng lý lịch của nhân viên"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "Revoke"
+msgstr "Thu hồi"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__revoked
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__tnq_cv_share__state__revoked
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_search
+msgid "Revoked"
+msgstr "Đã thu hồi"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__revoked_date
+msgid "Revoked Date"
+msgstr "Ngày thu hồi"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__tnq_role_name
+msgid "Role"
+msgstr "Vai trò"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_hr_resume_line__tnq_role_name
+msgid ""
+"Role shown on the CV: the project role, or the job title when there is no "
+"assignment."
+msgstr ""
+"Vai trò hiển thị trên CV: vai trò dự án, hoặc chức danh công việc khi không "
+"có phân bổ nhân sự."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "Sections shown"
+msgstr "Các mục hiển thị"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_hr_resume_line__tnq_locked
+msgid ""
+"Set when an automatic line is edited by hand: the sync no longer touches it."
+msgstr ""
+"Được bật khi một dòng tự động bị chỉnh sửa thủ công: đồng bộ sẽ không thay "
+"đổi dòng đó nữa."
+
+#. module: tnq_skills_cv
+#: model:ir.actions.act_window,name:tnq_skills_cv.action_tnq_skills_cv_settings
+msgid "Settings"
+msgstr "Thiết lập"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__share_id
+msgid "Share"
+msgstr "Chia sẻ"
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/hr_employee.py:0
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_public_view_form_tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+msgid "Share CV"
+msgstr "Chia sẻ CV"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.actions.act_window,help:tnq_skills_cv.tnq_cv_share_action
+msgid "Share a CV with a customer"
+msgstr "Chia sẻ CV với khách hàng"
+
+#. module: tnq_skills_cv
+#: model:tnq.dashboard.source,description:tnq_skills_cv.src_people_missing_public_name
+msgid ""
+"Share of the active projects in your scope without a public name (they never"
+" appear on shared CVs)."
+msgstr ""
+"Tỷ lệ dự án đang hoạt động trong phạm vi của bạn chưa có tên công khai (các "
+"dự án này không bao giờ xuất hiện trên CV được chia sẻ)."
+
+#. module: tnq_skills_cv
+#: model:ir.actions.report,name:tnq_skills_cv.action_report_cv_public
+msgid "Shared CV"
+msgstr "CV được chia sẻ"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_report_tnq_skills_cv_report_cv_public
+msgid "Shared CV (external)"
+msgstr "CV được chia sẻ (bên ngoài)"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "Short professional summary shown at the top of the CV"
+msgstr "Tóm tắt nghề nghiệp ngắn gọn hiển thị ở đầu CV"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_hr_employee__tnq_cv_summary
+msgid "Short professional summary used as default on shared CVs."
+msgstr "Tóm tắt nghề nghiệp ngắn gọn dùng làm mặc định trên CV được chia sẻ."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+msgid "Short professional summary used by default on shared CVs"
+msgstr "Tóm tắt nghề nghiệp ngắn gọn dùng mặc định trên CV được chia sẻ"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__skill_id
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_search
+msgid "Skill"
+msgstr "Kỹ năng"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__skill_type_id
+msgid "Skill Type"
+msgstr "Nhóm kỹ năng"
+
+#. module: tnq_skills_cv
+#: model:tnq.dashboard.source,name:tnq_skills_cv.src_people_skill_distribution
+msgid "Skill distribution (people per skill type)"
+msgstr "Phân bố kỹ năng (số người theo nhóm kỹ năng)"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee__tnq_skill_experience_ids
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee_public__tnq_skill_experience_ids
+#: model:ir.ui.menu,name:tnq_skills_cv.menu_tnq_skill_experience
+msgid "Skill experience"
+msgstr "Kinh nghiệm kỹ năng"
+
+#. module: tnq_skills_cv
+#: model:ir.actions.act_window,name:tnq_skills_cv.tnq_skill_experience_action
+msgid "Skill experience & suggestions"
+msgstr "Kinh nghiệm kỹ năng & gợi ý"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_tnq_skill_experience
+msgid "Skill experience from projects"
+msgstr "Kinh nghiệm kỹ năng từ dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_hr_employee_skill
+msgid "Skill level for employee"
+msgstr "Cấp độ kỹ năng của nhân viên"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee__tnq_skill_suggestion_count
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_employee_public__tnq_skill_suggestion_count
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_public_view_form_tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+msgid "Skill suggestions"
+msgstr "Gợi ý kỹ năng"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_search
+msgid "Skill type"
+msgstr "Nhóm kỹ năng"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__show_skills
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_body
+msgid "Skills"
+msgstr "Kỹ năng"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.res_config_settings_view_form_tnq_skills_cv
+msgid "Skills & CV (Optimize)"
+msgstr "Kỹ năng & CV (Optimize)"
+
+#. module: tnq_skills_cv
+#: model:ir.ui.menu,name:tnq_skills_cv.menu_tnq_skills_cv_settings
+msgid "Skills & CV settings"
+msgstr "Thiết lập Kỹ năng & CV"
+
+#. module: tnq_skills_cv
+#: model:ir.actions.server,name:tnq_skills_cv.ir_cron_tnq_sync_project_history_ir_actions_server
+msgid "Skills & CV: sync project history on resumes"
+msgstr "Kỹ năng & CV: đồng bộ lịch sử dự án vào lý lịch"
+
+#. module: tnq_skills_cv
+#: model:tnq.dashboard.source,description:tnq_skills_cv.src_people_top_skills
+msgid "Skills owned by the most people in your scope."
+msgstr "Các kỹ năng được nhiều người sở hữu nhất trong phạm vi của bạn."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_res_config_settings__tnq_cv_gap_days
+msgid "Split periods after (days)"
+msgstr "Tách giai đoạn sau (ngày)"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.res_config_settings_view_form_tnq_skills_cv
+msgid "Split project periods"
+msgstr "Tách giai đoạn dự án"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.res_config_settings_view_form_tnq_skills_cv
+msgid ""
+"Start a new period on the same project after this many days without "
+"activity."
+msgstr ""
+"Bắt đầu giai đoạn mới trên cùng dự án sau số ngày không có hoạt động này."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__state
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__tnq_skill_experience__suggestion_state__suggested
+msgid "Suggested"
+msgstr "Được gợi ý"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__suggestion_state
+msgid "Suggestion State"
+msgstr "Trạng thái gợi ý"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_skill_experience_view_search
+msgid "Suggestions"
+msgstr "Gợi ý"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__show_summary
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_body
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "Summary"
+msgstr "Tóm tắt"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__summary
+msgid "Summary text"
+msgstr "Nội dung tóm tắt"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.res_config_settings_view_form_tnq_skills_cv
+msgid "Sync all employees now"
+msgstr "Đồng bộ toàn bộ nhân viên ngay"
+
+#. module: tnq_skills_cv
+#: model:ir.ui.menu,name:tnq_skills_cv.menu_tnq_sync_all
+msgid "Sync all project histories"
+msgstr "Đồng bộ toàn bộ lịch sử dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.actions.server,name:tnq_skills_cv.action_server_tnq_sync_project_history
+msgid "Sync project history"
+msgstr "Đồng bộ lịch sử dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.actions.server,name:tnq_skills_cv.action_server_tnq_sync_all
+msgid "Sync project history of all employees"
+msgstr "Đồng bộ lịch sử dự án của toàn bộ nhân viên"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_public_view_form_tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.hr_employee_view_form_tnq_skills_cv
+msgid "Sync projects"
+msgstr "Đồng bộ dự án"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__tnq_auto
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.view_resume_lines_filter_opt
+msgid "Synced automatically"
+msgstr "Đồng bộ tự động"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_hr_resume_line__tnq_skill_ids
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_project_project__tnq_skill_ids
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.project_project_view_search_tnq_skills
+msgid "Tech stack"
+msgstr "Công nghệ sử dụng"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_hr_resume_line__tnq_skill_ids
+#: model:ir.model.fields,help:tnq_skills_cv.field_project_project__tnq_skill_ids
+msgid ""
+"Technologies and skills used on the project. They feed the skill suggestions"
+" and the experience years of the people who worked on it."
+msgstr ""
+"Công nghệ và kỹ năng được sử dụng trong dự án. Đây là cơ sở để gợi ý kỹ năng"
+" và tính số năm kinh nghiệm của những người đã tham gia dự án."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid ""
+"The current link will stop working and a new one will be generated. "
+"Continue?"
+msgstr ""
+"Liên kết hiện tại sẽ ngừng hoạt động và một liên kết mới sẽ được tạo. Tiếp "
+"tục?"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "The link will stop working immediately. Continue?"
+msgstr "Liên kết sẽ ngừng hoạt động ngay lập tức. Tiếp tục?"
+
+#. module: tnq_skills_cv
+#: model:ir.model.constraint,message:tnq_skills_cv.constraint_tnq_cv_share_token_uniq
+msgid "The share token must be unique."
+msgstr "Mã chia sẻ (token) phải là duy nhất."
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/tnq_skill_experience.py:0
+msgid "The skill type %s has no level."
+msgstr "Nhóm kỹ năng %s chưa có cấp độ nào."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.resume_line_view_form_opt
+msgid ""
+"This line is maintained by the project history sync. Editing it locks it: "
+"the sync will no longer update it."
+msgstr ""
+"Dòng này được duy trì bởi đồng bộ lịch sử dự án. Chỉnh sửa sẽ khóa dòng này:"
+" đồng bộ sẽ không cập nhật nó nữa."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_hr_resume_line__tnq_hours
+msgid "Timesheet hours logged on the project during this period."
+msgstr "Số giờ Timesheet ghi nhận trên dự án trong giai đoạn này."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__res_config_settings__tnq_cv_sync_source__timesheet
+msgid "Timesheets"
+msgstr "Timesheet"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__res_config_settings__tnq_cv_sync_source__both
+msgid "Timesheets and assignments (merged)"
+msgstr "Timesheet và phân bổ nhân sự (gộp)"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__headline
+msgid "Title shown under the name (job title by default)."
+msgstr "Chức danh hiển thị dưới tên (mặc định là chức danh công việc)."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__token
+msgid "Token"
+msgstr "Token"
+
+#. module: tnq_skills_cv
+#: model:tnq.dashboard.source,name:tnq_skills_cv.src_people_top_skills
+msgid "Top skills"
+msgstr "Kỹ năng phổ biến nhất"
+
+#. module: tnq_skills_cv
+#: model:ir.model,name:tnq_skills_cv.model_res_users
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_skill_experience__user_id
+msgid "User"
+msgstr "Người dùng"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share_view__user_agent
+msgid "User Agent"
+msgstr "User Agent"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__view_count
+msgid "View Count"
+msgstr "Số lượt xem"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "View log"
+msgstr "Lịch sử lượt xem"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__view_ids
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_list
+msgid "Views"
+msgstr "Lượt xem"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields.selection,name:tnq_skills_cv.selection__tnq_cv_share_view__kind__page
+msgid "Web page"
+msgstr "Trang web"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.res_config_settings_view_form_tnq_skills_cv
+msgid "Where the automatic project lines of the resumes come from."
+msgstr "Nguồn tạo các dòng dự án tự động trong lý lịch."
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_res_config_settings__tnq_cv_sync_source
+msgid "Where the project periods of the resumes come from."
+msgstr "Nguồn của các giai đoạn dự án trong lý lịch."
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/hr_employee.py:0
+msgid "You can only manage the CV of yourself or of people in your scope."
+msgstr ""
+"Bạn chỉ có thể quản lý CV của chính mình hoặc của những người trong phạm vi "
+"của bạn."
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/tnq_skill_experience.py:0
+msgid "You can only manage the skills of yourself or of people in your scope."
+msgstr ""
+"Bạn chỉ có thể quản lý kỹ năng của chính mình hoặc của những người trong "
+"phạm vi của bạn."
+
+#. module: tnq_skills_cv
+#. odoo-python
+#: code:addons/tnq_skills_cv/models/tnq_cv_share.py:0
+msgid "You can only share the CV of people in your scope."
+msgstr "Bạn chỉ có thể chia sẻ CV của những người trong phạm vi của bạn."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.project_project_view_form_tnq_skills
+msgid "e.g. Python, React, PostgreSQL"
+msgstr "VD: Python, React, PostgreSQL"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.tnq_cv_share_view_form
+msgid "e.g. Sent to the hiring manager of the RFP"
+msgstr "VD: Gửi cho quản lý tuyển dụng của gói thầu (RFP)"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__note
+msgid "e.g. who the link was sent to. Never shown on the CV."
+msgstr "VD: liên kết đã được gửi cho ai. Không bao giờ hiển thị trên CV."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_body
+msgid "yrs"
+msgstr "năm"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.report_employee_cv_main_panel_opt
+msgid "yrs on projects"
+msgstr "năm tham gia dự án"
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_unavailable_title
+msgid "<span>Link not available</span>"
+msgstr "<span>Liên kết không khả dụng</span>"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,field_description:tnq_skills_cv.field_tnq_cv_share__lang
+msgid "CV language"
+msgstr "Ngôn ngữ CV"
+
+#. module: tnq_skills_cv
+#: model:ir.model.fields,help:tnq_skills_cv.field_tnq_cv_share__lang
+msgid ""
+"Language of the public page and PDF (labels, public project names and "
+"descriptions)."
+msgstr ""
+"Ngôn ngữ của trang công khai và file PDF (nhãn, tên và mô tả công khai của "
+"dự án)."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_unavailable_body
+msgid "Please contact the person who sent you this link."
+msgstr "Vui lòng liên hệ người đã gửi cho bạn liên kết này."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_unavailable_body
+msgid ""
+"The page you are looking for does not exist, has expired or has been "
+"withdrawn."
+msgstr "Trang bạn tìm không tồn tại, đã hết hạn hoặc đã bị thu hồi."
+
+#. module: tnq_skills_cv
+#: model_terms:ir.ui.view,arch_db:tnq_skills_cv.cv_public_unavailable_body
+msgid "This link is not available"
+msgstr "Liên kết này không khả dụng"

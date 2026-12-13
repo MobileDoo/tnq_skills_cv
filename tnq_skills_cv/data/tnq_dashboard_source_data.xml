@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="src_people_skill_distribution" model="tnq.dashboard.source">
+        <field name="name">Skill distribution (people per skill type)</field>
+        <field name="code">people.skill_distribution</field>
+        <field name="category">People</field>
+        <field name="source_type">method</field>
+        <field name="res_model">hr.employee.skill</field>
+        <field name="method_name">_tnq_dash_skill_distribution</field>
+        <field name="payload_type">chart</field>
+        <field name="value_format">integer</field>
+        <field name="description">Number of people in your scope having at least one current skill of each skill type.</field>
+        <field name="group_ids" eval="[(4, ref('tnq_base.group_leader'))]"/>
+    </record>
+    <record id="src_people_top_skills" model="tnq.dashboard.source">
+        <field name="name">Top skills</field>
+        <field name="code">people.top_skills</field>
+        <field name="category">People</field>
+        <field name="source_type">method</field>
+        <field name="res_model">hr.employee.skill</field>
+        <field name="method_name">_tnq_dash_top_skills</field>
+        <field name="payload_type">chart</field>
+        <field name="value_format">integer</field>
+        <field name="default_params">{"limit": 10}</field>
+        <field name="description">Skills owned by the most people in your scope.</field>
+        <field name="group_ids" eval="[(4, ref('tnq_base.group_leader'))]"/>
+    </record>
+    <record id="src_people_headcount_by_level" model="tnq.dashboard.source">
+        <field name="name">Headcount by skill level</field>
+        <field name="code">people.headcount_by_level</field>
+        <field name="category">People</field>
+        <field name="source_type">method</field>
+        <field name="res_model">hr.employee.skill</field>
+        <field name="method_name">_tnq_dash_headcount_by_level</field>
+        <field name="payload_type">chart</field>
+        <field name="value_format">integer</field>
+        <field name="description">People per skill level (optional params: skill_type_id, skill_id).</field>
+        <field name="group_ids" eval="[(4, ref('tnq_base.group_leader'))]"/>
+    </record>
+    <record id="src_people_missing_public_name" model="tnq.dashboard.source">
+        <field name="name">Active projects missing a public name</field>
+        <field name="code">people.projects_missing_public_name</field>
+        <field name="category">People</field>
+        <field name="source_type">method</field>
+        <field name="res_model">project.project</field>
+        <field name="method_name">_tnq_dash_missing_public_name</field>
+        <field name="payload_type">number</field>
+        <field name="value_format">percent</field>
+        <field name="description">Share of the active projects in your scope without a public name (they never appear on shared CVs).</field>
+        <field name="group_ids" eval="[(4, ref('tnq_base.group_leader'))]"/>
+    </record>
+</odoo>
